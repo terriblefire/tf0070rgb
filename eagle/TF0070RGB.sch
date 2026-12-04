@@ -553,7 +553,7 @@
 <part name="R3" library="tf0070rgb" deviceset="R" device="R0402" value="4.02k"></part>
 <part name="R4" library="tf0070rgb" deviceset="R" device="R0402" value="2k"></part>
 <part name="R5" library="tf0070rgb" deviceset="R" device="R0402" value="1k"><attribute name="LCSC" value="C11702"/></part>
-<part name="R6" library="tf0070rgb" deviceset="R" device="R0402" value="1.1k"></part>
+<part name="R6" library="tf0070rgb" deviceset="R" device="R0402" value="1k"><attribute name="LCSC" value="C11702"/></part>
 <part name="Q1" library="tf0070rgb" deviceset="MMBT3904" device="SOT-23" value="MMBT3904"><attribute name="LCSC" value="C20526"/></part>
 <part name="R7" library="tf0070rgb" deviceset="R" device="R0402" value="100R"><attribute name="LCSC" value="C25076"/></part>
 <part name="R8" library="tf0070rgb" deviceset="R" device="R0402" value="16k"></part>
@@ -561,7 +561,7 @@
 <part name="R10" library="tf0070rgb" deviceset="R" device="R0402" value="4.02k"></part>
 <part name="R11" library="tf0070rgb" deviceset="R" device="R0402" value="2k"></part>
 <part name="R12" library="tf0070rgb" deviceset="R" device="R0402" value="1k"><attribute name="LCSC" value="C11702"/></part>
-<part name="R13" library="tf0070rgb" deviceset="R" device="R0402" value="1.1k"></part>
+<part name="R13" library="tf0070rgb" deviceset="R" device="R0402" value="1k"><attribute name="LCSC" value="C11702"/></part>
 <part name="Q2" library="tf0070rgb" deviceset="MMBT3904" device="SOT-23" value="MMBT3904"><attribute name="LCSC" value="C20526"/></part>
 <part name="R14" library="tf0070rgb" deviceset="R" device="R0402" value="100R"><attribute name="LCSC" value="C25076"/></part>
 <part name="R15" library="tf0070rgb" deviceset="R" device="R0402" value="16k"></part>
@@ -569,7 +569,7 @@
 <part name="R17" library="tf0070rgb" deviceset="R" device="R0402" value="4.02k"></part>
 <part name="R18" library="tf0070rgb" deviceset="R" device="R0402" value="2k"></part>
 <part name="R19" library="tf0070rgb" deviceset="R" device="R0402" value="1k"><attribute name="LCSC" value="C11702"/></part>
-<part name="R20" library="tf0070rgb" deviceset="R" device="R0402" value="1.1k"></part>
+<part name="R20" library="tf0070rgb" deviceset="R" device="R0402" value="1k"><attribute name="LCSC" value="C11702"/></part>
 <part name="Q3" library="tf0070rgb" deviceset="MMBT3904" device="SOT-23" value="MMBT3904"><attribute name="LCSC" value="C20526"/></part>
 <part name="R21" library="tf0070rgb" deviceset="R" device="R0402" value="100R"><attribute name="LCSC" value="C25076"/></part>
 <part name="C1" library="tf0070rgb" deviceset="C0402" device="C0402" value="100nF"><attribute name="LCSC" value="C1525"/></part>
@@ -579,12 +579,15 @@
 <part name="C5" library="tf0070rgb" deviceset="C0402" device="C0402" value="100nF"><attribute name="LCSC" value="C1525"/></part>
 <part name="C6" library="tf0070rgb" deviceset="C0402" device="C0402" value="100nF"><attribute name="LCSC" value="C1525"/></part>
 <part name="C7" library="tf0070rgb" deviceset="C0805" device="C0805" value="10uF"><attribute name="LCSC" value="C15850"/></part>
+<part name="R22" library="tf0070rgb" deviceset="R" device="R0402" value="8.2k"></part>
+<part name="R23" library="tf0070rgb" deviceset="R" device="R0402" value="8.2k"></part>
+<part name="R24" library="tf0070rgb" deviceset="R" device="R0402" value="8.2k"></part>
 </parts><sheets><sheet><plain>
 <text x="25.4" y="38.1" size="2.54" layer="97">TF0070RGB - reproduction of the Taito TC0070RGB RGB DAC module</text>
 <text x="25.4" y="31.75" size="2.54" layer="97">Pinout: Taito W5100290A (Chase HQ CPU board) sheet 7; internals per jrok's reverse engineering.</text>
 <text x="25.4" y="25.4" size="2.54" layer="97">/H-BL &amp; /V-BL gate every colour bit; data latched on VDCK rising edge (orig. LS08 + 2x LS374).</text>
 <text x="25.4" y="19.05" size="2.54" layer="97">Per colour: 5-bit binary ladder 1k(MSB)..16k(LSB) into NPN emitter follower, 100R emitter load.</text>
-<text x="25.4" y="12.7" size="2.54" layer="97">R6/R13/R20 (1.1k) scale HCT ~5V swing to LS374 ~3.4V so full scale matches the original. DNP to brighten.</text>
+<text x="25.4" y="12.7" size="2.54" layer="97">R6/R13/R20 (1k to GND) + R22/R23/R24 (8.2k to +5V) scale the HCT 0-5V swing and add the LS374 0.2V VOL offset (SPICE: within 30mV of original).</text>
 <text x="25.4" y="6.35" size="2.54" layer="97">D0-4 = red (pins 12-16), D5-9 = green (7-11), D10-14 = blue (2-6).</text>
 </plain><instances>
 <instance part="J1" gate="G$1" x="25.4" y="152.4"/>
@@ -625,8 +628,26 @@
 <instance part="C5" gate="G$1" x="223.52" y="50.8"/>
 <instance part="C6" gate="G$1" x="254" y="50.8"/>
 <instance part="C7" gate="G$1" x="292.1" y="50.8"/>
+<instance part="R22" gate="G$1" x="299.72" y="116.84"/>
+<instance part="R23" gate="G$1" x="363.22" y="116.84"/>
+<instance part="R24" gate="G$1" x="426.72" y="116.84"/>
 </instances><busses></busses><nets>
 <net name="+5V" class="0">
+<segment>
+<pinref part="R22" gate="G$1" pin="2"/>
+<wire x1="304.8" y1="116.84" x2="307.34" y2="116.84" width="0.1524" layer="91"/>
+<label x="307.34" y="116.84" size="1.27" layer="95" xref="yes"/>
+</segment>
+<segment>
+<pinref part="R23" gate="G$1" pin="2"/>
+<wire x1="368.3" y1="116.84" x2="370.84" y2="116.84" width="0.1524" layer="91"/>
+<label x="370.84" y="116.84" size="1.27" layer="95" xref="yes"/>
+</segment>
+<segment>
+<pinref part="R24" gate="G$1" pin="2"/>
+<wire x1="431.8" y1="116.84" x2="434.34" y2="116.84" width="0.1524" layer="91"/>
+<label x="434.34" y="116.84" size="1.27" layer="95" xref="yes"/>
+</segment>
 <segment>
 <pinref part="J1" gate="G$1" pin="+5V@1"/>
 <wire x1="40.64" y1="182.88" x2="43.18" y2="182.88" width="0.1524" layer="91"/>
@@ -1023,6 +1044,11 @@
 </net>
 <net name="B_BASE" class="0">
 <segment>
+<pinref part="R24" gate="G$1" pin="1"/>
+<wire x1="421.64" y1="116.84" x2="419.1" y2="116.84" width="0.1524" layer="91"/>
+<label x="419.1" y="116.84" size="1.27" layer="95" rot="R180" xref="yes"/>
+</segment>
+<segment>
 <pinref part="R15" gate="G$1" pin="2"/>
 <wire x1="411.48" y1="177.8" x2="414.02" y2="177.8" width="0.1524" layer="91"/>
 <label x="414.02" y="177.8" size="1.27" layer="95" xref="yes"/>
@@ -1379,6 +1405,11 @@
 </net>
 <net name="G_BASE" class="0">
 <segment>
+<pinref part="R23" gate="G$1" pin="1"/>
+<wire x1="358.14" y1="116.84" x2="355.6" y2="116.84" width="0.1524" layer="91"/>
+<label x="355.6" y="116.84" size="1.27" layer="95" rot="R180" xref="yes"/>
+</segment>
+<segment>
 <pinref part="R8" gate="G$1" pin="2"/>
 <wire x1="347.98" y1="177.8" x2="350.52" y2="177.8" width="0.1524" layer="91"/>
 <label x="350.52" y="177.8" size="1.27" layer="95" xref="yes"/>
@@ -1612,6 +1643,11 @@
 </segment>
 </net>
 <net name="R_BASE" class="0">
+<segment>
+<pinref part="R22" gate="G$1" pin="1"/>
+<wire x1="294.64" y1="116.84" x2="292.1" y2="116.84" width="0.1524" layer="91"/>
+<label x="292.1" y="116.84" size="1.27" layer="95" rot="R180" xref="yes"/>
+</segment>
 <segment>
 <pinref part="R1" gate="G$1" pin="2"/>
 <wire x1="284.48" y1="177.8" x2="287.02" y2="177.8" width="0.1524" layer="91"/>

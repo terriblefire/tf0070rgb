@@ -37,11 +37,14 @@ The circuit follows jrok's reverse engineering of an original module
 - **DAC**: each colour has a 5-bit binary-weighted ladder, 1k (MSB), 2k, 4.02k,
   8.06k, 16k (LSB), into a summing node. That node drives an MMBT3904 emitter
   follower with a 100 Ω emitter resistor to GND, which is the original output stage.
-- **Level matching**: an LS374 output only swings to about 3.4 V, while HCT swings
-  to about 5 V. R6/R13/R20 (1.1k, summing node to GND) scale the HCT swing
-  down by about 0.68 so full white matches the original. With no original to
-  measure, this is calculated, not measured. If the picture is too dark, raise
-  or remove these three resistors.
+- **Level matching**: an LS374 output swings between about 0.2 V and 3.4 V,
+  while HCT swings from 0 to 5 V. Each summing node has 1k to GND
+  (R6/R13/R20) and 8.2k to +5V (R22/R23/R24). Together they scale the HCT
+  swing down and add back the offset from the LS 0.2 V low level. An ngspice
+  model of a test line agrees with the original to within 30 mV on all
+  32 codes, including the dark end.
+  A plain 1.1k shunt to GND matched white but left mid-tones up to 0.14 V
+  dark. With no original to measure, this is simulated, not measured.
 
 ## Board
 
@@ -73,7 +76,7 @@ make gerbers    # Gerber zip (terriblefire78/eagle:v1)
 make pdf        # schematic PDF (terriblefire78/eagle-pdf)
 ```
 
-The LCSC numbers for the ICs, the 16k/8.06k/4.02k/2k/1.1k resistors and the
+The LCSC numbers for the ICs, the 16k/8.06k/4.02k/2k/8.2k resistors and the
 module pins are still blank. Fill these in before ordering.
 
 ## Open items
@@ -83,7 +86,7 @@ module pins are still blank. Fill these in before ordering.
 - Check the pin positions against a real TC0070RGB or socket before
   ordering in volume.
 - First article: compare brightness against a known-good board and tune
-  R6/R13/R20.
+  R6/R13/R20 and R22/R23/R24.
 
 ## References
 
