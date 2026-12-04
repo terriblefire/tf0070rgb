@@ -13,6 +13,10 @@ Adventure, Cadash, Continental Circus, Final Blow, The Ninja Warriors and others
 
 Status: **schematic + fully routed 4-layer board (EAGLE DRC clean), not yet built or tested.**
 
+![TF0070RGB board, top side](images/TF0070RGB_top.png)
+
+*Top side, rendered from `eagle/TF0070RGB.brd` (`make -C eagle render`).*
+
 ## Community
 
 Questions, build reports and general chat: [join the Discord](https://discord.gg/awMzHfB86T).

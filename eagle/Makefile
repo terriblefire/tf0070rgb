@@ -67,6 +67,12 @@ $(BOARDPREFIX)_cpl.csv: $(BOARD) extract_cpl.py
 	@echo "Generating CPL from $(BOARD)..."
 	python3 extract_cpl.py $(BOARD) $@
 
+# ---- Board render for the README ----
+.PHONY: render
+render: $(BOARD) render_board.py
+	mkdir -p ../images
+	python3 render_board.py $(BOARD) ../images/$(BOARDPREFIX)_top.png
+
 # ---- Clean ----
 .PHONY: clean clean-gerbers clean-pdf clean-assembly distclean
 clean: clean-gerbers clean-pdf clean-assembly
@@ -96,6 +102,7 @@ help:
 	@echo "  bom       - JLCPCB BOM CSV from .sch"
 	@echo "  cpl       - JLCPCB CPL CSV from .brd"
 	@echo "  assembly  - bom + cpl"
+	@echo "  render    - top-side board render -> ../images/ (needs Pillow)"
 	@echo "  all       - gerbers + pdf + assembly"
 	@echo "  clean     - remove generated outputs"
 	@echo "  distclean - remove EAGLE backup files (*.b#*, *.s#*, *.l#*)"
