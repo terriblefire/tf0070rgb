@@ -1,0 +1,9 @@
+*.zip
+*#
+*.b#*
+*.s#*
+*.l#*
+*~
+*_bom.csv
+*_cpl.csv
+.DS_Store

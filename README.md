@@ -1,11 +1,21 @@
 # TF0070RGB
 
+[![Generate Gerbers](https://github.com/terriblefire/tf0070rgb/actions/workflows/gerbers.yml/badge.svg)](https://github.com/terriblefire/tf0070rgb/actions/workflows/gerbers.yml)
+[![Generate Assembly Files](https://github.com/terriblefire/tf0070rgb/actions/workflows/generate_assembly.yml/badge.svg)](https://github.com/terriblefire/tf0070rgb/actions/workflows/generate_assembly.yml)
+[![Generate Schematic PDF](https://github.com/terriblefire/tf0070rgb/actions/workflows/schematic-pdf.yml/badge.svg)](https://github.com/terriblefire/tf0070rgb/actions/workflows/schematic-pdf.yml)
+[![Create Release](https://github.com/terriblefire/tf0070rgb/actions/workflows/release.yml/badge.svg)](https://github.com/terriblefire/tf0070rgb/actions/workflows/release.yml)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-blue.svg)](LICENSE)
+
 Drop-in replacement for the Taito **TC0070RGB** custom: a ceramic SIL hybrid
 module that converts 15-bit palette data (5 bits per colour) to analogue RGB.
 Used on Chase H.Q., Operation Wolf (later revisions), Rainbow Islands, Bonze
 Adventure, Cadash, Continental Circus, Final Blow, The Ninja Warriors and others.
 
 Status: **schematic + fully routed 4-layer board (EAGLE DRC clean), not yet built or tested.**
+
+## Community
+
+Questions, build reports and general chat: [join the Discord](https://discord.gg/awMzHfB86T).
 
 ## Pinout
 
@@ -66,7 +76,9 @@ The circuit follows jrok's reverse engineering of an original module
 
 ## Building
 
-From `eagle/` (needs Docker for Gerbers/PDF):
+GitHub Actions build the Gerbers, schematic PDF and JLCPCB BOM/CPL on every
+push. Pushing a `v*` tag publishes them as a release zip. To build locally, run
+the following from `eagle/` (Gerbers and PDF need Docker):
 
 ```
 make help       # targets

@@ -1,0 +1,81 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Version vars
+      run: |
+        GITVERSION=$(git rev-parse --short HEAD)
+        DATESTRING=$(date +%Y_%m_%d)
+        if [[ $GITHUB_REF == refs/tags/* ]]; then VERSION=${GITHUB_REF#refs/tags/};
+        else VERSION="snapshot_${DATESTRING}_${GITVERSION}"; fi
+        echo "VERSION=$VERSION" >> $GITHUB_ENV
+        echo "STAMP=${GITVERSION}_${DATESTRING}" >> $GITHUB_ENV
+        echo "GERBER_DIR=TF0070RGB_${GITVERSION}_${DATESTRING}" >> $GITHUB_ENV
+
+    - name: Generate Gerbers
+      uses: addnab/docker-run-action@v3
+      with:
+        image: terriblefire78/eagle:v1
+        options: -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace }}/eagle
+        run: |
+          mkdir -p "${{ env.GERBER_DIR }}"
+          eagle -X -dCAMJOB -jjlcpcb_4_layer_v9.cam -o"${{ env.GERBER_DIR }}" TF0070RGB.brd
+
+    - name: Generate schematic PDF
+      uses: addnab/docker-run-action@v3
+      with:
+        image: terriblefire78/eagle-pdf
+        options: -v ${{ github.workspace }}:${{ github.workspace }} -w ${{ github.workspace }}/eagle
+        run: |
+          python /app/generate_schematic_pdf.py TF0070RGB.sch "TF0070RGB_${{ env.STAMP }}.pdf"
+
+    - name: Generate BOM + CPL (JLC)
+      run: |
+        make -C eagle assembly
+
+    - name: Package release
+      run: |
+        PKG="TF0070RGB_${{ env.VERSION }}"
+        mkdir -p release/$PKG/{pcb,assembly,docs}
+        cd eagle && zip -r "${{ env.GERBER_DIR }}.zip" "${{ env.GERBER_DIR }}" && cd ..
+        cp eagle/${{ env.GERBER_DIR }}.zip release/$PKG/pcb/
+        cp eagle/TF0070RGB_${{ env.STAMP }}.pdf release/$PKG/docs/
+        cp eagle/TF0070RGB_bom.csv eagle/TF0070RGB_cpl.csv release/$PKG/assembly/
+        cd release && zip -r "$PKG.zip" "$PKG"
+
+    - name: Upload release package artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: TF0070RGB-release-${{ env.VERSION }}
+        path: release/TF0070RGB_${{ env.VERSION }}.zip
+        retention-days: 90
+
+    - name: Create Gitea/GitHub Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v1
+      with:
+        files: release/TF0070RGB_${{ env.VERSION }}.zip
+        draft: false
+        prerelease: false
